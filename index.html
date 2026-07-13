@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SmartPM - 智能项目管理</title>
+<link rel="stylesheet" href="./src/style.css">
+</head>
+<body>
+
+<div class="header">
+  <div class="header-inner">
+    <div class="logo">📊 SmartPM <span>智能项目管理系统</span></div>
+    <div class="tabs" id="tabBar">
+      <button class="tab active" data-page="annual">📅 年度规划</button>
+      <button class="tab" data-page="templates">📋 排期模版</button>
+      <button class="tab" data-page="hr">📊 人力资源状况</button>
+      <button class="tab" data-page="projects">📁 项目管理</button>
+      <button class="tab" data-page="overview">📊 项目概览</button>
+      <button class="tab" data-page="products">📦 产品信息</button>
+    </div>
+  </div>
+</div>
+
+<div class="main">
+
+  <!-- PAGE 0: 年度规划 -->
+  <div class="page active" id="page-annual">
+    <div class="card">
+      <div class="card-header">
+        <h3>📅 年度规划管理</h3>
+        <div class="flex-row" style="gap:6px">
+        <div class="seg-group">
+          <button class="seg-btn active" id="viewBtnCard" onclick="_annualView('card')"><span class="seg-icon">📇</span> 卡片</button>
+          <button class="seg-btn" id="viewBtnCal" onclick="_annualView('calendar')"><span class="seg-icon">🗓️</span> 周历</button>
+        </div>
+        </div>
+      </div>
+      <div class="card-body" style="padding:12px 16px">
+        <div class="flex-row" style="gap:10px;justify-content:flex-end">
+          <button class="btn btn-primary" data-action="showAnnualForm" style="padding:8px 16px;font-size:13px">+ 手动添加项目</button>
+        </div>
+      </div>
+    </div>
+    <div id="annualList"></div>
+  </div>
+
+  <!-- PAGE 1: 排期模版 -->
+  <div class="page" id="page-templates">
+    <div class="card"><div class="card-header">
+      <h3>📋 排期模版管理</h3>
+      <label class="btn" style="cursor:pointer"><input type="file" id="templateFile" accept=".xlsx,.xls" style="display:none">📥 导入Excel模版</label>
+    </div></div>
+    <div id="templateList"></div>
+  </div>
+
+  <!-- PAGE 2: 人力资源状况 -->
+  <div class="page" id="page-hr">
+    <div id="hrContent"></div>
+  </div>
+
+  <!-- PAGE 3: 项目管理（融合任务排期） -->
+  <div class="page" id="page-projects">
+    <div id="unifiedProjectView"></div>
+  </div>
+
+  <!-- PAGE 5: 项目概览 -->
+  <div class="page" id="page-overview">
+    <div id="overviewContent"></div>
+  </div>
+
+  <!-- PAGE 6: 产品信息 -->
+  <div class="page" id="page-products">
+    <div class="card" style="margin-bottom:10px"><div class="card-header">
+      <h3>📦 产品信息管理</h3>
+      <div class="flex-row" style="gap:6px">
+        <select id="prodLineFilter" style="min-width:140px"><option value="">全部产品线</option></select>
+      </div>
+    </div></div>
+    <div id="productPageContent"></div>
+  </div>
+
+</div>
+
+<div class="modal-overlay" id="modalOverlay"><div class="modal" id="modalContent"></div></div>
+<div class="modal-overlay" id="modalOverlayLg"><div class="modal modal-lg" id="modalContentLg"></div></div>
+<div class="fs-overlay" id="fsOverlay"><div class="fs-modal" id="fsContent"></div></div>
+
+<!-- 外部依赖 CDN -->
+<script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<!-- 主应用脚本 -->
+<script src="/js/main.js"></script>
+
+</body>
+</html>
